@@ -1,13 +1,11 @@
 # AccountingPro — Database Scripts
 
-This folder stores the project's SQL migration source files.
+The uploaded SQL source archive has been inspected. Its selected migration files and superseded variants are prepared in the separate `AccountingPro_SQL_Migrations.zip` package, but that archive has **not yet been committed to this repository**.
 
-- `SQL-Migrations/` contains the selected canonical migration scripts.
-- `Archive/Superseded/` contains older variants for reference only.
-- `PACKAGE-MANIFEST.txt` records package contents and important notes.
+The GitHub connection has repository write access. The current connector can create text files and Git blobs, but it does not provide a direct local-file/binary upload operation for the ZIP attachment. No SQL files are represented as uploaded until they are actually committed.
 
 ## Safety
 
-This is a source-control archive, not a production deployment bundle. Do not rerun migrations already applied to a database. Check `dbo.AccountingProSchemaVersion` and script checksums first. Uploading files to GitHub does not execute SQL Server scripts.
+Do not rerun migrations already applied to a database. Check `dbo.AccountingProSchemaVersion` and script checksums first. Publishing source files to GitHub does not execute SQL Server scripts.
 
-The supplied ZIP did not include 010E or 011A/011B scripts; they are intentionally not fabricated.
+The supplied archive did not include 010E or 011A/011B scripts; they are not fabricated.

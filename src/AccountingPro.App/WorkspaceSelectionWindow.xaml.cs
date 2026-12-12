@@ -5,17 +5,12 @@ namespace AccountingPro.App;
 
 public partial class WorkspaceSelectionWindow : Window
 {
-    private readonly CompanyRecord _company;
-    private readonly FinancialYearRecord _financialYear;
-
     public string? SelectedWorkspace { get; private set; }
     public bool SaveAsDefault => SaveDefaultCheck.IsChecked == true;
 
     public WorkspaceSelectionWindow(PreviewSession session, CompanyRecord company, FinancialYearRecord financialYear)
     {
         InitializeComponent();
-        _company = company;
-        _financialYear = financialYear;
         CompanyContextText.Text = $"{company.Name}  ·  FY {financialYear.Label}";
         var preferred = session.GetDefaultWorkspace(company, financialYear);
         if (preferred is not null)

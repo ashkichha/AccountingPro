@@ -5,7 +5,6 @@ namespace AccountingPro.App;
 
 public partial class WorkspaceSelectionWindow : Window
 {
-    private readonly PreviewSession _session;
     private readonly CompanyRecord _company;
     private readonly FinancialYearRecord _financialYear;
 
@@ -15,7 +14,6 @@ public partial class WorkspaceSelectionWindow : Window
     public WorkspaceSelectionWindow(PreviewSession session, CompanyRecord company, FinancialYearRecord financialYear)
     {
         InitializeComponent();
-        _session = session;
         _company = company;
         _financialYear = financialYear;
         CompanyContextText.Text = $"{company.Name}  ·  FY {financialYear.Label}";
@@ -33,8 +31,6 @@ public partial class WorkspaceSelectionWindow : Window
     {
         SelectedWorkspace = MagicRadio.IsChecked == true ? "MAGIC" :
             PrimeRadio.IsChecked == true ? "PRIME" : "COUNTER";
-        _session.SetWorkspace(SelectedWorkspace);
-        if (SaveAsDefault) _session.SetDefaultWorkspace(SelectedWorkspace);
         DialogResult = true;
     }
 

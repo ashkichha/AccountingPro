@@ -1,4 +1,5 @@
 using System.Windows;
+using AccountingPro.App.Preview;
 
 namespace AccountingPro.App;
 
@@ -11,7 +12,7 @@ public partial class LoginWindow : Window
 
     private void PreviewDashboard_Click(object sender, RoutedEventArgs e)
     {
-        var dashboard = new DashboardWindow();
+        var dashboard = new DashboardWindow(new PreviewSession());
         dashboard.Show();
         Close();
     }
